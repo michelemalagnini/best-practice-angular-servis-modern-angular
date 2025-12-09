@@ -1,20 +1,23 @@
-<ul class="todo-list" *ngIf="todos.length; else emptyState">
-  <li *ngFor="let todo of todos; trackBy: trackById" class="todo-item">
-    <label>
-      <input
-        type="checkbox"
-        [checked]="todo.completed"
-        (change)="completionChange.emit(todo.id)"
-        [disabled]="disabled"
-      />
-      <span [class.completed]="todo.completed">{{ todo.title }}</span>
-    </label>
-    <button type="button" class="ghost" (click)="remove.emit(todo.id)" [disabled]="disabled">
-      Elimina
-    </button>
-  </li>
-</ul>
-
-<ng-template #emptyState>
+@if (todos.length) {
+  <ul class="todo-list">
+    @for (todo of todos; track trackById($index, todo)) {
+      <li class="todo-item">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="completionChange.emit(todo.id)"
+            [disabled]="disabled"
+            />
+          <span [class.completed]="todo.completed">{{ todo.title }}</span>
+        </label>
+        <button type="button" class="ghost" (click)="remove.emit(todo.id)" [disabled]="disabled">
+          Elimina
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
   <p class="empty">Nessun todo. Aggiungine uno!</p>
-</ng-template>
+}
+

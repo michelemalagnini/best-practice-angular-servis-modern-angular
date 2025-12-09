@@ -1,4 +1,4 @@
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Todo } from '../../models/todo.model';
@@ -6,12 +6,12 @@ import { TodoSignalService } from '../../data/todo-signal.service';
 import { TodoListComponent } from '../todos-list/todo-list.component';
 
 @Component({
-  selector: 'app-todos-page',
-  standalone: true,
-  imports: [NgIf, AsyncPipe, FormsModule, TodoListComponent],
-  templateUrl: './todos-page.component.html',
-  styleUrl: './todos-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'app-todos-page',
+    standalone: true,
+    imports: [AsyncPipe, FormsModule, TodoListComponent],
+    templateUrl: './todos-page.component.html',
+    styleUrl: './todos-page.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TodosPageComponent {
   readonly todos = this.todoService.items;

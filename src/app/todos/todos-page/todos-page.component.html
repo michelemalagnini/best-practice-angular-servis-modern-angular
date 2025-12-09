@@ -17,7 +17,7 @@
         class="primary"
         (click)="completeAll()"
         [disabled]="loading() || saving() || !todos().length"
-      >
+        >
         Seleziona tutti (completa)
       </button>
     </div>
@@ -31,19 +31,27 @@
       [(ngModel)]="newTitle"
       [disabled]="loading() || saving()"
       required
-    />
+      />
     <button type="submit" [disabled]="loading() || saving() || !newTitle.trim()">Aggiungi</button>
   </form>
 
-  <div class="status" *ngIf="loading() || error() || saveSuccess()">
-    <div *ngIf="loading()" class="badge loading">Loading…</div>
-    <div *ngIf="error()" class="badge error">
-      Errore: {{ error() }}
+  @if (loading() || error() || saveSuccess()) {
+    <div class="status">
+      @if (loading()) {
+        <div class="badge loading">Loading…</div>
+      }
+      @if (error()) {
+        <div class="badge error">
+          Errore: {{ error() }}
+        </div>
+      }
+      @if (saveSuccess()) {
+        <div class="badge success">
+          {{ saveSuccess() }}
+        </div>
+      }
     </div>
-    <div *ngIf="saveSuccess()" class="badge success">
-      {{ saveSuccess() }}
-    </div>
-  </div>
+  }
 
   <div class="summary">
     <span>Totali: {{ todos().length }}</span>
@@ -55,5 +63,5 @@
     [disabled]="loading() || saving()"
     (completionChange)="changeTodoCompletion($event)"
     (remove)="removeTodo($event)"
-  />
+    />
 </section>
